@@ -1,48 +1,171 @@
-# Weather Dashboard: React + Node.js on AWS
+# 🌦️ Weather Dashboard Using React and AWS
 
-Features: city suggestions while typing, use my location, °C/°F switch, recent searches, 7-day forecast, auto refresh every 10 minutes.
+## 📌 Project Overview
 
-API routes:
-- GET /api/cities?q=Mys                      -> city suggestions
-- GET /api/weather?city=Mysuru               -> weather by name
-- GET /api/weather?lat=12.3&lon=76.6&name=Mysuru&country=India -> weather by coordinates
+The Weather Dashboard is a web application that allows users to check current weather conditions and forecasts for different cities.
 
-React (frontend) + Node.js Lambda (backend). Weather data comes from Open-Meteo (free, no API key).
+It is developed using React and Node.js and deployed using Amazon Web Services (AWS).
 
-## Run on your laptop (no AWS needed)
-Needs Node.js 22+.
+## 🚀 Features
 
-Terminal 1 (backend, port 3000):
-    cd backend
-    npm test          # optional: runs 8 tests
-    npm start
+- Search weather information by city name.
+- Get weather information using current location.
+- View 7-day weather forecasts.
+- Switch between Celsius (°C) and Fahrenheit (°F).
+- View recent searched locations.
+- Automatic weather updates every 10 minutes.
+- City suggestions while typing.
 
-Terminal 2 (frontend, port 5173):
-    cd frontend
-    npm install
-    npm run dev
+## 🛠️ Technologies Used
 
-Open http://localhost:5173
+**Frontend:**
+- React.js
+- JavaScript
+- HTML
+- CSS
+- Vite
 
-## Deploy to AWS
-One-time setup:
-1. Create an AWS account. Set up a Budget + billing alert first (Billing > Budgets).
-2. Create an IAM user (or use IAM Identity Center). Do NOT use root access keys.
-3. Install AWS CLI and AWS SAM CLI. Run: aws configure
-4. Pick a region near you (for India: ap-south-1, Mumbai).
+**Backend:**
+- Node.js
+- AWS Lambda
+- Amazon API Gateway
 
-Deploy (Mac/Linux/Git Bash):
-    ./deploy.sh
+**AWS Services:**
+- Amazon S3
+- Amazon CloudFront
+- AWS SAM
+- AWS CloudFormation
 
-Or step by step:
-    cd frontend && npm install && npm run build && cd ..
-    sam build
-    sam deploy --guided
-    aws s3 sync frontend/dist s3://<BucketName from the outputs> --delete
-    aws cloudfront create-invalidation --distribution-id <DistributionId> --paths "/*"
+**Weather API:**
+- Open-Meteo API
 
-Open the SiteUrl printed at the end.
+## 🏗️ Project Architecture
 
-## Delete everything (stops all charges)
-    aws s3 rm s3://<BucketName> --recursive
-    sam delete --stack-name weather-dashboard
+```text
+          User
+            |
+            v
+      CloudFront
+            |
+       +----+-----+
+       |          |
+       v          v
+   Amazon S3   API Gateway
+   (Frontend)      |
+                   v
+               AWS Lambda
+                   |
+                   v
+              Open-Meteo
+               Weather API
+```
+
+## 📂 Project Structure
+
+```text
+weather-dashboard-aws/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   ├── api.js
+│   │   └── styles.css
+│   ├── package.json
+│   └── index.html
+│
+├── backend/
+│   ├── src/
+│   ├── test/
+│   ├── local-server.js
+│   └── package.json
+│
+├── template.yaml
+├── deploy.sh
+├── .gitignore
+└── README.md
+```
+
+## 💻 Run the Project Locally
+
+**Prerequisites:**
+- Node.js 22 or later
+- npm
+- Git
+
+**Step 1: Clone the repository**
+
+```bash
+git clone https://github.com/Darshan7975/weather-dashboard-aws.git
+```
+
+**Step 2: Navigate to the project**
+
+```bash
+cd weather-dashboard-aws
+```
+
+**Step 3: Start the backend**
+
+```bash
+cd backend
+npm test
+npm start
+```
+
+**Step 4: Start the frontend**
+
+Open another Git Bash terminal:
+
+```bash
+cd weather-dashboard-aws/frontend
+npm install
+npm run dev
+```
+
+**Step 5: Open in browser**
+
+```text
+http://localhost:5173
+```
+
+## ☁️ AWS Deployment
+
+This project uses AWS SAM to deploy the backend and infrastructure.
+
+AWS services used:
+
+1. AWS Lambda – Runs backend functions.
+2. API Gateway – Provides API endpoints.
+3. Amazon S3 – Stores frontend files.
+4. Amazon CloudFront – Delivers the website securely.
+5. AWS CloudFormation – Manages infrastructure.
+
+To deploy:
+
+```bash
+./deploy.sh
+```
+
+## 🧪 Testing
+
+Run backend tests using:
+
+```bash
+cd backend
+npm test
+```
+
+## 🎯 Project Objective
+
+The main objective of this project is to develop a responsive weather dashboard and understand how to deploy a full-stack web application using AWS cloud services.
+
+## 👨‍💻 Author
+
+**Darshan S R**
+
+GitHub: https://github.com/Darshan7975
+
+---
+
+⭐ If you like this project, please give it a star on GitHub!
