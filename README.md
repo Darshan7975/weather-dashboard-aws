@@ -1,12 +1,12 @@
 # 🌦️ Weather Dashboard Using React and AWS
 
-## 📌 Project Overview
+##  Project Overview
 
 The Weather Dashboard is a web application that allows users to check current weather conditions and forecasts for different cities.
 
 It is developed using React and Node.js and deployed using Amazon Web Services (AWS).
 
-## 🚀 Features
+## Features
 
 - Search weather information by city name.
 - Get weather information using current location.
@@ -16,7 +16,7 @@ It is developed using React and Node.js and deployed using Amazon Web Services (
 - Automatic weather updates every 10 minutes.
 - City suggestions while typing.
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 **Frontend:**
 - React.js
@@ -39,7 +39,7 @@ It is developed using React and Node.js and deployed using Amazon Web Services (
 **Weather API:**
 - Open-Meteo API
 
-## 🏗️ Project Architecture
+##  Project Architecture
 
 ```text
           User
@@ -60,7 +60,7 @@ It is developed using React and Node.js and deployed using Amazon Web Services (
                Weather API
 ```
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 weather-dashboard-aws/
@@ -86,7 +86,7 @@ weather-dashboard-aws/
 └── README.md
 ```
 
-## 💻 Run the Project Locally
+##  Run the Project Locally
 
 **Prerequisites:**
 - Node.js 22 or later
@@ -129,7 +129,7 @@ npm run dev
 http://localhost:5173
 ```
 
-## ☁️ AWS Deployment
+##  AWS Deployment
 
 This project uses AWS SAM to deploy the backend and infrastructure.
 
@@ -147,7 +147,7 @@ To deploy:
 ./deploy.sh
 ```
 
-## 🧪 Testing
+##  Testing
 
 Run backend tests using:
 
@@ -156,11 +156,11 @@ cd backend
 npm test
 ```
 
-## 🎯 Project Objective
+##  Project Objective
 
 The main objective of this project is to develop a responsive weather dashboard and understand how to deploy a full-stack web application using AWS cloud services.
 
-## 👨‍💻 Author
+##  Author
 
 **Darshan S R**
 
