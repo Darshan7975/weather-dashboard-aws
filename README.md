@@ -65,25 +65,13 @@ It is developed using React and Node.js and deployed using Amazon Web Services (
 ```text
 weather-dashboard-aws/
 │
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── App.jsx
-│   │   ├── api.js
-│   │   └── styles.css
-│   ├── package.json
-│   └── index.html
+├── index.html
+├── README.md
+├── lambda/
+│   └── lambda_function.py
 │
-├── backend/
-│   ├── src/
-│   ├── test/
-│   ├── local-server.js
-│   └── package.json
-│
-├── template.yaml
-├── deploy.sh
-├── .gitignore
-└── README.md
+└── screenshots/
+    └── dashboard.png
 ```
 
 ##  Run the Project Locally
@@ -168,4 +156,3 @@ GitHub: https://github.com/Darshan7975
 
 ---
 
-⭐ If you like this project, please give it a star on GitHub!
